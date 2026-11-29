@@ -110,9 +110,9 @@ Do not reopen these as unanswered questions without identifying a specific flaw 
 
 ## 5. Review boundaries
 
-The supplied **ISS Addendum Verification v1.0** covers the addendum's annihilator theorem, quotient-domain theorems, and Countermodel C. It does not independently examine Countermodels A and B, nor the M01/M12 constructions.
+The supplied **ISS Verification Record v1.0** records proof-level verification of the core theory and Countermodels A, B and C. It explicitly corrects Countermodel A: the verified ring is the dual-number extension \(S_A[\\varepsilon]/(\\varepsilon^2)\), with coefficient module \(S_A\), not the constant-term idealization \(S_A\\ltimes_\\phi\\mathbb Z\).
 
-The full proofs for A and B are in the Foundational Master Manuscript. Their claims should remain clearly labelled as manuscript-level results pending a separate independent review. This is a review-scope distinction, not a claim that the models are invalid.
+The earlier **ISS Addendum Verification v1.0** remains a separate, narrower record focused on the addendum and Countermodel C. The broader record does not separately itemize the M01, M12 or general \(R_k\) model calculations; their proofs remain in the master manuscript but should not be described as individually verified by that record.
 
 No Lean/Mathlib verification is claimed for any result in this register.
 
