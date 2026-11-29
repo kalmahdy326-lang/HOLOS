@@ -110,7 +110,7 @@ Do not reopen these as unanswered questions without identifying a specific flaw 
 
 ## 5. Review boundaries
 
-The supplied **ISS Verification Record v1.0** records proof-level verification of the core theory and Countermodels A, B and C. It explicitly corrects Countermodel A: the verified ring is the dual-number extension \(S_A[\\varepsilon]/(\\varepsilon^2)\), with coefficient module \(S_A\), not the constant-term idealization \(S_A\\ltimes_\\phi\\mathbb Z\).
+The supplied **ISS Verification Record v1.0** records proof-level verification of the core theory and Countermodels A, B and C. It explicitly corrects Countermodel A: the verified ring is the dual-number extension \(S_A[\varepsilon]/(\varepsilon^2)\), with coefficient module \(S_A\), not the constant-term idealization \(S_A\ltimes_\phi\mathbb Z\).
 
 The earlier **ISS Addendum Verification v1.0** remains a separate, narrower record focused on the addendum and Countermodel C. The broader record does not separately itemize the M01, M12 or general \(R_k\) model calculations; their proofs remain in the master manuscript but should not be described as individually verified by that record.
 
