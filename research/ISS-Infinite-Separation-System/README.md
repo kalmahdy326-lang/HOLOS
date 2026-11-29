@@ -17,7 +17,8 @@ The ISS axioms A1–A4 are frozen for the results recorded here. Any future chan
 
 | Document | Purpose |
 |---|---|
-| [Foundational Master Manuscript](ISS-FOUNDATIONAL-MASTER-MANUSCRIPT.md) | Consolidated definitions, general theorems, M01, M12, the family (R_k), and Countermodels A, B and C |
+| [M01–M12 Master Paper v2.0](ISS-M01-M12-MASTER-PAPER-v2.0.md) | Revised core paper with full proofs, a complete M12 A3 coordinate argument, the ambient ideal theorem, and Countermodels A and B |
+| [Foundational Master Manuscript](ISS-FOUNDATIONAL-MASTER-MANUSCRIPT.md) | Earlier consolidated manuscript containing the broader model collection and Countermodel C |
 | [Research Addendum](ISS-ADDENDUM.md) | Focused presentation of (I=\operatorname{Ann}_R(\varepsilon)), prime quotient theorems, and Countermodel C |
 | [ISS Verification Record v1.0](verification/ISS_Verification_Record_v1.0.md) | Broader proof-level review record for the core theory and Countermodels A, B and C; no Lean verification claimed |
 | [Addendum Verification v1.0](verification/ISS_Addendum_Verification_v1.0.md) | Earlier, narrower mathematical review record for the addendum and Countermodel C; no Lean verification claimed |
