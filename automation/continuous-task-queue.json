@@ -155,19 +155,40 @@
         "https://github.com/kalmahdy326-lang/HOLOS/actions/runs/44980400520",
         "https://github.com/kalmahdy326-lang/HOLOS/actions/runs/44980424221"
       ]
+    },
+    {
+      "id": "ANIM-QUEUE-010",
+      "priority": 6,
+      "status": "in_review",
+      "title": "Complete Node 24 action-runtime migration across all validation workflows",
+      "prerequisites": [
+        "Review PR #34 and its successful Python/Godot workflow",
+        "Run the schedule/workflow_dispatch-only validation workflow on the updated branch when permitted"
+      ],
+      "acceptance": [
+        "checkout@v5 and setup-python@v6 pass Python/media and Godot integration workflows",
+        "upload-artifact@v6 executes successfully and the expected validation report artifact is retained",
+        "No Node.js 20 runtime deprecation warning appears",
+        "No unexpected Node.js dependency deprecation warning appears",
+        "The report continues to state that the real Khaled/Kevin rigs were not accessed"
+      ],
+      "active_pr": "https://github.com/kalmahdy326-lang/HOLOS/pull/34",
+      "active_branch": "production/node24-actions-2026-11-28-run018",
+      "last_attempt_commit": "bb754a14ab53e211ded9162e027e67b7637cabb9",
+      "last_attempt_workflows": [
+        "46221450561"
+      ],
+      "note": "Run 018 verified checkout@v5 and setup-python@v6 in both PR CI jobs: 82 Python/media tests (3 skipped) and 3/3 Godot 4.7.2 offscreen tests passed. No Node.js 20 or DEP0040 warning appeared. upload-artifact@v6 is configured in the schedule/workflow_dispatch-only workflow and was not exercised by the pull_request run."
     }
   ],
   "last_operational_blocker": {
-    "date": "2026-11-25",
-    "summary": "Latest animation jobs #45751169627, #45751240227 and #45751874991 were created but never assigned a runner: runner_id=0, empty runner_name, zero steps, and two-to-three-second completion; logs returned 404 BlobNotFound.",
+    "date": "2026-11-28",
+    "summary": "The no-runner failures observed in Runs 015–016 did not recur in the PR #33 and PR #34 validation workflows; both recent PR validation runs assigned runners and completed successfully.",
     "evidence": [
-      "45751874991",
-      "45751169627",
-      "45751240227",
-      "45742961551",
-      "45540642162"
+      "46103045863",
+      "46221450561"
     ],
-    "status": "unresolved",
-    "note": "The job records establish that no runner executed these jobs. They do not identify the account, service, or provisioning cause. No repository test pass or code-level failure is inferred."
+    "status": "observed_recovery",
+    "note": "Recent PR validation jobs executed and passed, but the original provisioning cause was not diagnosed. This observation does not establish why earlier jobs had runner_id=0."
   }
 }
