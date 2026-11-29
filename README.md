@@ -243,3 +243,16 @@ The repository includes an optional local chat application at `apps/mistral-chat
 This is a development assistant only. It is not required by the local animation/rendering pipeline and does not change the project's local-first production requirement.
 
 See [apps/mistral-chat/README.md](apps/mistral-chat/README.md) for installation, local API-key setup, security notes, and run commands. The API key remains server-side in the app's ignored `.env` file.
+
+
+13. Independent Mathematical Research Subsection — ISS
+
+This repository also maintains a clearly separated mathematical research subsection:
+
+- **[ISS — Infinite Separation System](research/ISS-Infinite-Separation-System/README.md)**
+
+ISS is an independent mathematical programme authored by Khaled AL-MAHDY. It studies commutative rings with a translation-invariant total order and a distinguished least-positive element satisfying four axioms. Its papers, countermodels, open questions and formalisation work are contained in the named subsection.
+
+**Scope boundary:** ISS is not an animation component, a HOLOS production-engine dependency, or a result of the separate HOLOS reality-research programme. It is housed here as a distinct research subsection at the author's direction. No mathematical relationship between ISS and the HOLOS reality framework is asserted by this repository placement.
+
+The ISS documents distinguish mathematical proofs presented for review from Lean/Mathlib machine verification. The current formalisation status is pending; no theorem is labelled machine-verified.
