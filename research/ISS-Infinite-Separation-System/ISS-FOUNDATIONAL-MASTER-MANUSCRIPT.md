@@ -529,6 +529,8 @@ Represent elements by pairs \((s,a)\in S\times S\), with
 
 Order pairs lexicographically, and set \(\varepsilon=(0,1)\).
 
+**Verification clarification:** This construction is the dual-number extension over \(S\), so its coefficient pair is in \(S\times S\). It must not be replaced by the constant-term idealization \(S\ltimes_\phi\mathbb Z\). For the leading-coefficient order used here, the constant-term map is not positive: \(H-5>0\) but its constant term is \(-5\). That alternative idealization would not satisfy the positivity requirement needed for A3.
+
 A1 follows from \(0<\varepsilon<1\). A2 follows because \(S\) has least positive element one. For A3, take two nonnegative pairs: if both first coordinates are positive, their product has positive first coordinate; if one first coordinate is zero, the product is a nonnegative multiple of the other nonnegative second coordinate; if both first coordinates are zero, the product is zero. A4 follows from \(n\varepsilon=(0,n)<(1,0)\).
 
 Thus \(R_A\) is an ISS-ring.
