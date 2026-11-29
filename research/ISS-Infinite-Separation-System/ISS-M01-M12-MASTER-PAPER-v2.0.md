@@ -419,15 +419,17 @@ In particular, the ideal property is not restricted to the finite subring \(R_{\
 
 ### Direct closure argument
 
-The same conclusion can be seen directly from the proof of Theorem 4.1. If \(r\in I\), then \(r\varepsilon=0\). For \(x\geq0\), if \(rx\geq1\), then \(rx-1\geq0\), and A3 gives
+The same conclusion can be proved without appealing to the general annihilator-ideal fact. Let \(r\in I\), put \(a=|r|\), and take any \(x\geq0\). Theorem 4.1 gives \(a\varepsilon=0\).
+
+Suppose \(nax\geq1\) for some standard \(n\geq1\). Then \(nax-1\geq0\), so A3 gives
 
 \[
-0\leq\varepsilon(rx-1)
-=\varepsilon r x-\varepsilon
+0\leq\varepsilon(nax-1)
+=n\varepsilon a x-\varepsilon
 =-\varepsilon,
 \]
 
-a contradiction. Thus \(rx<1\). Applying the same argument to every standard multiple \(n|r|x\), or using Theorem 4.2 directly, gives \(rx\in I\). For arbitrary \(x\), use its sign. The annihilator proof is the shorter complete argument.
+a contradiction. Thus \(nax<1\) for every standard \(n\), which means \(ax\in I\). Since \(|rx|=|r||x|=a|x|\), the same conclusion holds for arbitrary \(x\in R\). This proves ideal closure directly. The annihilator proof remains the shorter argument.
 
 ## Corollary 4.4 — The distinguished principal ideal is contained in \(I\)
 
