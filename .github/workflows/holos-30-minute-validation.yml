@@ -18,10 +18,10 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Check out current HOLOS revision
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
@@ -93,7 +93,7 @@ jobs:
 
       - name: Upload verified run report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: holos-validation-${{ github.run_id }}
           path: output/automation-reports/holos-validation.md
