@@ -229,6 +229,8 @@ HOLOS is maintained as one programme with two deliberately separated GitHub repo
 - **This repository — [HOLOS production hub](https://github.com/kalmahdy326-lang/HOLOS):** local-first animation and the Python/Godot/FFmpeg production engine.
 - **[HOLOS scientific research](https://github.com/kalmahdy326-lang/holos-reality):** the reality-first research charter, investigations INV-001 through INV-014, boundary-mathematics work, source register, reproducible experiments, tests and research workflows.
 
+The scientific research repository now also indexes [INV-017 — Observer-inclusive consciousness and measurement](https://github.com/kalmahdy326-lang/holos-reality/blob/main/research/investigations/INV-017-observer-inclusive-consciousness-and-measurement.md) and [MATH-001 — R∞ and ISS mathematical foundations/status](https://github.com/kalmahdy326-lang/holos-reality/blob/main/research/mathematical_foundations/MATH-001-RInfinity-and-ISS.md).
+
 The separation keeps scientific dependencies and evidentiary claims independent from animation production code. The shared [Project-space consolidation register](docs/project-space-consolidation-2026-11-11.md) records the cross-project architecture, manuscript status, source-package inventory, migration gates and the boundary between HOLOS and unrelated projects.
 
 The research programme's governing rule is: “We are not trying to make our theory right. We are trying to find out what is right.” No finite-dimensional quantum-information result is to be presented as a derivation of gravity or spacetime without a separate, independently reviewed bridge.
