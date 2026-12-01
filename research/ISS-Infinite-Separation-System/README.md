@@ -17,9 +17,11 @@ The ISS axioms A1–A4 are frozen for the results recorded here. Any future chan
 
 | Document | Purpose |
 |---|---|
-| [Foundational Master Manuscript](ISS-FOUNDATIONAL-MASTER-MANUSCRIPT.md) | Consolidated definitions, general theorems, M01, M12, the family (R_k), and Countermodels A, B and C |
+| [M01–M12 Master Paper v2.0](ISS-M01-M12-MASTER-PAPER-v2.0.md) | Revised core paper with full proofs, a complete M12 A3 coordinate argument, the ambient ideal theorem, and Countermodels A and B |
+| [Foundational Master Manuscript](ISS-FOUNDATIONAL-MASTER-MANUSCRIPT.md) | Earlier consolidated manuscript containing the broader model collection and Countermodel C |
 | [Research Addendum](ISS-ADDENDUM.md) | Focused presentation of (I=\operatorname{Ann}_R(\varepsilon)), prime quotient theorems, and Countermodel C |
-| [Verification Record v1.0](verification/ISS_Addendum_Verification_v1.0.md) | Separate mathematical review record for the addendum; explicitly not a Lean verification |
+| [ISS Verification Record v1.0](verification/ISS_Verification_Record_v1.0.md) | Broader proof-level review record for the core theory and Countermodels A, B and C; no Lean verification claimed |
+| [Addendum Verification v1.0](verification/ISS_Addendum_Verification_v1.0.md) | Earlier, narrower mathematical review record for the addendum and Countermodel C; no Lean verification claimed |
 | [Open Questions and Research Register](OPEN_QUESTIONS.md) | Current settled results, unresolved classification questions, and model-review boundaries |
 | [Formalisation Status](formalization/README.md) | Lean/Mathlib work plan and verification requirements |
 
@@ -50,7 +52,9 @@ Mathematical proof status and machine-verification status are kept separate.
 - The documents contain paper-level proofs and constructions for independent mathematical review.
 - No theorem in this subsection is claimed to be Lean/Mathlib machine-verified.
 - Formalisation is pending. No successful Lean build is claimed.
-- Countermodels A and B are included in the manuscript, but they are outside the scope of the supplied Addendum Verification v1.0.
+- ISS Verification Record v1.0 records proof-level verification of the core theory and Countermodels A, B and C, including the corrected dual-number construction in A.
+- Addendum Verification v1.0 remains a separate, narrower record focused on the addendum and Countermodel C.
+- M01, M12 and the general family R_k are present in the master manuscript but are not individually itemized in ISS Verification Record v1.0; do not treat their separate model calculations as independently reviewed by that record.
 
 ## Project attribution
 

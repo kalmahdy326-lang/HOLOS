@@ -1,9 +1,22 @@
 # ISS Lean / Mathlib Formalisation
 
-**Status:** Pending. No successful compilation is claimed.  
+**Status:** Draft sources added; uncompiled and not verified. No Pass log entry.  
 **Researcher and project author:** Khaled AL-MAHDY
 
-This directory is reserved for the future machine-checked formalisation of the ISS results. The mathematical manuscripts and the independent proof-review record are stored separately.
+## Pinned versions
+
+- Lean toolchain: `leanprover/lean4:v4.36.0`
+- Mathlib source: `leanprover-community/mathlib4`, commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (the `v4.36.0` release)
+
+The direct Mathlib dependency is pinned to the commit in `lakefile.lean`. A generated `lake-manifest.json` is still pending: it must be produced by `lake update` and committed so the full transitive dependency graph is locked. No Lean build has been run in this environment.
+
+## Current draft modules
+
+- `ISS/Basic.lean` — ordered ring structure and frozen axioms A1–A4.
+- `ISS/OrderLemmas.lean` — translation, weak multiplication monotonicity, natural multiples, powers, and absolute value.
+- `ISS/Infinitesimals.lean` — `ε² = 0`, `I = Ann(ε)`, ideal, convexity, and radicality drafts.
+
+Each module is explicitly labelled **Draft, uncompiled, not verified. No Pass log entry.**
 
 ## Non-negotiable verification rule
 
@@ -14,61 +27,27 @@ Do not use any of the following as evidence of completion:
 - a successful parse without theorem compilation;
 - an isolated file build that omits dependencies;
 - a source audit without a compiler run;
-- an unresolved sorry, admit, or temporary axiom;
+- an unresolved `sorry`, `admit`, or temporary axiom;
 - a guessed or unrecorded toolchain version.
 
-## Required formalisation work packages
+## Required next steps
 
-1. Pin the Lean toolchain and Mathlib dependency revision.
-2. Define the ISS ordered-ring structure and frozen axioms A1–A4.
-3. Formalise weak multiplication monotonicity and powers monotonicity.
-4. Prove \(\varepsilon^2=0\).
-5. Formalise the nilradical as an ideal and prove convexity.
-6. Define the infinitesimal set and prove \(I=\operatorname{Ann}_R(\varepsilon)\).
-7. Prove convexity and radicality of \(I\).
-8. Formalise quotient orders by convex ideals.
-9. Prove that reduced linearly ordered rings satisfying A3 are domains.
-10. Prove that \(N\) and \(I\) are prime and both quotients are ordered domains.
-11. Formalise M01 and its nilradical/quotient calculations.
-12. Formalise M12 and its nilradical/quotient calculations.
-13. Formalise the general \(R_k\) family and nilradical powers.
-14. Formalise Countermodels A and B and their distinguishing properties.
-15. Formalise the rational-exponent algebra, truncated multiplication, lowest-exponent order, homomorphism \(\phi\), and idealization Countermodel C.
-16. Prove A1–A4 for Countermodel C and show \(N_C^m\neq0\) for every standard positive integer.
-17. Remove all unresolved placeholders and temporary axioms.
-18. Run the full project build and preserve the command, toolchain information, and successful output.
+1. Run `lake update` and commit the generated `lake-manifest.json`.
+2. Compile the three draft modules with the pinned toolchain.
+3. Fix all compiler errors without adding `sorry`, `admit`, or temporary axioms.
+4. Add theorem-level build evidence only after a successful full project build.
 
-## Suggested source layout
+The drafts are not included in the proof-level hand-check record and have no Pass entry.
 
-Once the Lean project is initialized, keep the dependency structure modular. For example:
+## Planned later modules
 
-- ISS/Basic.lean — base structure, order, A1–A4;
-- ISS/OrderLemmas.lean — weak monotonicity, absolute values, powers;
-- ISS/Nilradical.lean — ideal, convexity, quotient;
-- ISS/Infinitesimals.lean — \(I=\operatorname{Ann}(\varepsilon)\), radicality;
-- ISS/QuotientDomains.lean — reduced ordered ring lemma and prime quotients;
-- ISS/Models/M01.lean;
-- ISS/Models/M12.lean;
-- ISS/Models/Rk.lean;
-- ISS/Models/CountermodelA.lean;
-- ISS/Models/CountermodelB.lean;
-- ISS/Models/CountermodelC.lean.
+- `ISS/Nilradical.lean` — nilradical ideal and convexity;
+- `ISS/QuotientDomains.lean` — quotient orders, reduced ordered rings, and prime quotients;
+- `ISS/Models/M01.lean`;
+- `ISS/Models/M12.lean`;
+- `ISS/Models/Rk.lean`;
+- `ISS/Models/CountermodelA.lean`;
+- `ISS/Models/CountermodelB.lean`;
+- `ISS/Models/CountermodelC.lean`.
 
-This is a proposed layout, not a claim that these files exist.
-
-## Verification log template
-
-For every claimed formal result, record:
-
-| Field | Required entry |
-|---|---|
-| Theorem | Exact theorem name |
-| Source | Lean file and declaration |
-| Lean version | Exact pinned version |
-| Mathlib revision | Exact commit or package revision |
-| Build command | Exact command executed |
-| Result | Pass/fail |
-| Placeholders | Confirm none remain in the relevant dependency closure |
-| Evidence | Retained build output or CI run URL |
-
-**Current state:** No Lean/Mathlib theorem in the ISS subsection is marked machine-verified.
+Countermodel C remains a separate, harder formalisation package.
