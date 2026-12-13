@@ -9,6 +9,10 @@ on:
 jobs:
   python-and-media:
     runs-on: ubuntu-latest
+    outputs:
+      python_tests: ${{ steps.python_tests.outcome }}
+      inventory: ${{ steps.inventory.outcome }}
+      asset_audit: ${{ steps.asset_audit.outcome }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -19,14 +23,20 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes ffmpeg
       - name: Run Python and FFmpeg integration tests
+        id: python_tests
         run: python -m unittest discover -s tests -v
       - name: Inventory checked-out source tree
+        id: inventory
         run: python tools/holos.py inventory
       - name: Audit Godot resource dependencies
+        id: asset_audit
         run: python tools/holos.py audit-godot-assets --godot-project godot
 
   godot-offscreen-render:
     runs-on: ubuntu-latest
+    outputs:
+      godot_import: ${{ steps.godot_import.outcome }}
+      godot_tests: ${{ steps.godot_tests.outcome }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -46,6 +56,7 @@ jobs:
           chmod +x "$RUNNER_TEMP/godot-bin/Godot_v4.7.2-stable_linux.x86_64"
 
       - name: Validate Godot project import and script parsing
+        id: godot_import
         env:
           HOLOS_GODOT: ${{ runner.temp }}/godot-bin/Godot_v4.7.2-stable_linux.x86_64
         run: |
@@ -53,8 +64,52 @@ jobs:
           test -d godot/.godot
 
       - name: Run real Godot offscreen render integration test
+        id: godot_tests
         env:
           HOLOS_GODOT: ${{ runner.temp }}/godot-bin/Godot_v4.7.2-stable_linux.x86_64
           HOLOS_GODOT_HEADLESS: "0"
           HOLOS_GODOT_DISPLAY_WRAPPER: xvfb-run
         run: LIBGL_ALWAYS_SOFTWARE=1 python -m unittest discover -s tests -p "test_godot_integration.py" -v
+
+  evidence-report:
+    if: always()
+    needs: [python-and-media, godot-offscreen-render]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write combined validation report
+        env:
+          PYTHON_JOB_RESULT: ${{ needs.python-and-media.result }}
+          PYTHON_TESTS: ${{ needs.python-and-media.outputs.python_tests }}
+          INVENTORY_JOB: ${{ needs.python-and-media.outputs.inventory }}
+          ASSET_AUDIT_JOB: ${{ needs.python-and-media.outputs.asset_audit }}
+          GODOT_JOB_RESULT: ${{ needs.godot-offscreen-render.result }}
+          GODOT_IMPORT: ${{ needs.godot-offscreen-render.outputs.godot_import }}
+          GODOT_TESTS: ${{ needs.godot-offscreen-render.outputs.godot_tests }}
+        run: |
+          mkdir -p output/automation-reports
+          {
+            echo "# HOLOS pull-request validation"
+            echo
+            echo "- Timestamp (UTC): $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            echo "- Commit: $GITHUB_SHA"
+            echo "- Workflow run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "- Python/media job: ${PYTHON_JOB_RESULT:-not_run}"
+            echo "- Python/media tests: ${PYTHON_TESTS:-not_run}"
+            echo "- Source inventory: ${INVENTORY_JOB:-not_run}"
+            echo "- Godot resource audit: ${ASSET_AUDIT_JOB:-not_run}"
+            echo "- Godot job: ${GODOT_JOB_RESULT:-not_run}"
+            echo "- Godot import/script parsing: ${GODOT_IMPORT:-not_run}"
+            echo "- Godot offscreen integration: ${GODOT_TESTS:-not_run}"
+            echo
+            echo "## Scope"
+            echo
+            echo "This report covers the checked-in engine and generic Godot test fixture only. It does not claim the separate local production project or the actual Khaled/Kevin rigs were accessed or accepted."
+          } > output/automation-reports/holos-validation.md
+      - name: Upload combined validation report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: holos-pr-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/automation-reports/holos-validation.md
+          retention-days: 7
+          if-no-files-found: error
