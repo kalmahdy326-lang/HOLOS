@@ -27,7 +27,12 @@ jobs:
 
       - name: Install FFmpeg and virtual display
         run: |
-          sudo apt-get update
+          # Use the runner's Ubuntu archive sources only. Unrelated third-party
+          # repositories can return 403 and otherwise prevent apt from updating.
+          sudo apt-get update \
+            -o Dir::Etc::sourcelist="sources.list.d/ubuntu.sources" \
+            -o Dir::Etc::sourceparts="-" \
+            -o APT::Get::List-Cleanup="0"
           sudo apt-get install --yes ffmpeg xvfb libgl1-mesa-dri
 
       - name: Run Python, media, and regression tests
@@ -40,7 +45,7 @@ jobs:
           python tools/holos.py inventory
           python tools/holos.py audit-godot-assets --godot-project godot
 
-      - name: Download and verify pinned Godot 4.4.1
+      - name: Download and verify pinned Godot 4.7.2
         run: |
           curl --fail --location --retry 10 --retry-all-errors --retry-delay 2 --retry-max-time 180 \
             https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip \
