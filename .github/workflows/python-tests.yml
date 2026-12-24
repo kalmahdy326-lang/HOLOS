@@ -20,7 +20,10 @@ jobs:
           python-version: "3.11"
       - name: Install FFmpeg test dependency
         run: |
-          sudo apt-get update
+          sudo apt-get update \
+            -o Dir::Etc::sourcelist="sources.list.d/ubuntu.sources" \
+            -o Dir::Etc::sourceparts="-" \
+            -o APT::Get::List-Cleanup="0"
           sudo apt-get install --yes ffmpeg
       - name: Run Python and FFmpeg integration tests
         id: python_tests
@@ -44,7 +47,10 @@ jobs:
           python-version: "3.11"
       - name: Install virtual display and software renderer
         run: |
-          sudo apt-get update
+          sudo apt-get update \
+            -o Dir::Etc::sourcelist="sources.list.d/ubuntu.sources" \
+            -o Dir::Etc::sourceparts="-" \
+            -o APT::Get::List-Cleanup="0"
           sudo apt-get install --yes xvfb libgl1-mesa-dri
       - name: Download pinned Godot 4.7.2
         run: |
