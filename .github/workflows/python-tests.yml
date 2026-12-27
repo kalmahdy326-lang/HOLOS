@@ -55,7 +55,7 @@ jobs:
       - name: Download pinned Godot 4.7.2
         run: |
           curl --fail --location --retry 10 --retry-all-errors --retry-delay 2 --retry-max-time 180 \
-            https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.8-stable_linux.x86_64.zip \
+            https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip \
             --output "$RUNNER_TEMP/godot.zip"
           echo "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893  $RUNNER_TEMP/godot.zip" | sha256sum --check
           unzip "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot-bin"
