@@ -52,7 +52,7 @@ jobs:
             -o Dir::Etc::sourceparts="-" \
             -o APT::Get::List-Cleanup="0"
           sudo apt-get install --yes xvfb libgl1-mesa-dri
-      - name: Download pinned Godot 4.7.2
+      - name: Download pinned Godot 4.8 stable
         run: |
           curl --fail --location --retry 10 --retry-all-errors --retry-delay 2 --retry-max-time 180 \
             https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip \
